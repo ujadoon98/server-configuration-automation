@@ -1,15 +1,25 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
 
-# Robot Framework outputs
+# Robot Framework
 log.html
 report.html
 output.xml
 
-# VS Code
-.vscode/
+# Browser Library
+playwright-report/
 
-# OS files
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+
+# Operating system
 .DS_Store
 Thumbs.db
