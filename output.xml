@@ -1,0 +1,1745 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 6.0.2 (Python 3.11.6 on win32)" generated="20260708 12:54:05.699" rpa="true" schemaversion="3">
+<suite id="s1" name="Server Setup" source="c:\Users\M M\Documents\autosphere\setup server\server_setup.robot">
+<test id="s1-t1" name="Configure Servers From Excel" line="10">
+<kw name="Read Config From Excel" library="keywords">
+<var>${configs}</var>
+<arg>${EXCEL_FILE}</arg>
+<doc>Reads all server config rows from the input Excel file</doc>
+<kw name="Read Server Configs" library="ExcelReader">
+<var>${configs}</var>
+<arg>${file_path}</arg>
+<msg timestamp="20260708 12:54:08.668" level="INFO">${configs} = [{'RequestID': 'REQ0001', 'OS': 'Windows Server 2019', 'RAM': '32 GB', 'HDD': '500 GB', 'Applications': '7-Zip,Adobe Reader', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}, {'RequestID': 'REQ0002'...</msg>
+<status status="PASS" starttime="20260708 12:54:08.436" endtime="20260708 12:54:08.670"/>
+</kw>
+<return>
+<value>${configs}</value>
+<status status="PASS" starttime="20260708 12:54:08.670" endtime="20260708 12:54:08.671"/>
+</return>
+<msg timestamp="20260708 12:54:08.671" level="INFO">${configs} = [{'RequestID': 'REQ0001', 'OS': 'Windows Server 2019', 'RAM': '32 GB', 'HDD': '500 GB', 'Applications': '7-Zip,Adobe Reader', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}, {'RequestID': 'REQ0002'...</msg>
+<status status="PASS" starttime="20260708 12:54:08.435" endtime="20260708 12:54:08.672"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>${configs}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20260708 12:54:08.672" endtime="20260708 12:54:08.673"/>
+</kw>
+<kw name="Open Server Setup Page" library="keywords">
+<doc>Opens browser and navigates to the server setup page</doc>
+<kw name="Open Browser" library="Autosphere.Browser">
+<arg>https://botsdna.com/server/</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20260708 12:54:08.675" level="INFO">Opening browser 'chrome' to base url 'https://botsdna.com/server/'.</msg>
+<msg timestamp="20260708 12:54:09.516" level="WARN">The chromedriver version (148.0.7778.56) detected in PATH at C:\Program Files\Autosphere\Browser\chromedriver-win64\chromedriver.exe might not be compatible with the detected chrome version (149.0.7827.201); currently, chromedriver 149.0.7827.155 is recommended for chrome 149.*, so it is advised to delete the driver in PATH and retry</msg>
+<status status="PASS" starttime="20260708 12:54:08.674" endtime="20260708 12:54:11.902"/>
+</kw>
+<kw name="Maximize Browser Window" library="Autosphere.Browser">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20260708 12:54:11.902" endtime="20260708 12:54:11.924"/>
+</kw>
+<kw name="Wait Until Page Contains" library="Autosphere.Browser">
+<arg>Server Setup</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" starttime="20260708 12:54:11.924" endtime="20260708 12:54:11.939"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:08.673" endtime="20260708 12:54:11.939"/>
+</kw>
+<for flavor="IN">
+<var>${row}</var>
+<value>@{configs}</value>
+<iter>
+<var name="${row}">{'RequestID': 'REQ0001', 'OS': 'Windows Server 2019', 'RAM': '32 GB', 'HDD': '500 GB', 'Applications': '7-Zip,Adobe Reader', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}</var>
+<kw name="Log" library="BuiltIn">
+<arg>\n=== Processing Row: ${row} ===</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:11.942" level="INFO">
+=== Processing Row: {'RequestID': 'REQ0001', 'OS': 'Windows Server 2019', 'RAM': '32 GB', 'HDD': '500 GB', 'Applications': '7-Zip,Adobe Reader', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''} ===</msg>
+<status status="PASS" starttime="20260708 12:54:11.941" endtime="20260708 12:54:11.942"/>
+</kw>
+<kw name="Should Skip Row" library="ExcelReader">
+<var>${skip_row}</var>
+<arg>${row}</arg>
+<msg timestamp="20260708 12:54:11.943" level="INFO">${skip_row} = False</msg>
+<status status="PASS" starttime="20260708 12:54:11.942" endtime="20260708 12:54:11.943"/>
+</kw>
+<if>
+<branch type="IF" condition="${skip_row}">
+<kw name="Log" library="BuiltIn">
+<arg>Skipping row with missing HDD value</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:11.944" endtime="20260708 12:54:11.944"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:11.944" endtime="20260708 12:54:11.944"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:11.943" endtime="20260708 12:54:11.944"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:11.943" endtime="20260708 12:54:11.944"/>
+</if>
+<kw name="Uncheck All Applications" library="keywords">
+<doc>Unchecks all application checkboxes before each run</doc>
+<kw name="Reload Page" library="Autosphere.Browser">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" starttime="20260708 12:54:11.945" endtime="20260708 12:54:12.078"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:11.944" endtime="20260708 12:54:12.079"/>
+</kw>
+<kw name="Select Operating System" library="keywords">
+<arg>${row}[OS]</arg>
+<doc>Selects the operating system based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${OS}</var>
+<arg>${OS}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:12.081" level="INFO">${OS} = Windows Server 2019</msg>
+<status status="PASS" starttime="20260708 12:54:12.080" endtime="20260708 12:54:12.081"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${OS}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.082" level="INFO">${xpath} = //select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('Windows Server 2019', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:12.081" endtime="20260708 12:54:12.082"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:12.083" endtime="20260708 12:54:12.125"/>
+</kw>
+<msg timestamp="20260708 12:54:12.125" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:12.082" endtime="20260708 12:54:12.125"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.126" endtime="20260708 12:54:12.126"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.126" endtime="20260708 12:54:12.127"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:12.125" endtime="20260708 12:54:12.127"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.125" endtime="20260708 12:54:12.127"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.128" level="INFO">Clicking element 'xpath://select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('Windows Server 2019', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.127" endtime="20260708 12:54:12.157"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Operating System: ${OS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.158" level="INFO">Selected Operating System: Windows Server 2019</msg>
+<status status="PASS" starttime="20260708 12:54:12.157" endtime="20260708 12:54:12.159"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:12.079" endtime="20260708 12:54:12.159"/>
+</kw>
+<kw name="Select Server Type" library="keywords">
+<arg>${row}[RAM]</arg>
+<doc>Selects the server type based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${RAM}</var>
+<arg>${RAM}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:12.160" level="INFO">${RAM} = 32 GB</msg>
+<status status="PASS" starttime="20260708 12:54:12.160" endtime="20260708 12:54:12.160"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${RAM}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.161" level="INFO">${xpath} = //select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('32 GB', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:12.160" endtime="20260708 12:54:12.161"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:12.161" endtime="20260708 12:54:12.180"/>
+</kw>
+<msg timestamp="20260708 12:54:12.180" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:12.161" endtime="20260708 12:54:12.180"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.181" endtime="20260708 12:54:12.181"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.181" endtime="20260708 12:54:12.181"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:12.181" endtime="20260708 12:54:12.182"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.181" endtime="20260708 12:54:12.182"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.182" level="INFO">Clicking element 'xpath://select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('32 GB', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.182" endtime="20260708 12:54:12.203"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Server Type: ${RAM}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.204" level="INFO">Selected Server Type: 32 GB</msg>
+<status status="PASS" starttime="20260708 12:54:12.204" endtime="20260708 12:54:12.204"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:12.159" endtime="20260708 12:54:12.205"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_value}</var>
+<arg>${row}[HDD]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.205" level="INFO">${hdd_value} = 500 GB</msg>
+<status status="PASS" starttime="20260708 12:54:12.205" endtime="20260708 12:54:12.205"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_xpath}</var>
+<arg>//label[contains(normalize-space(),'${hdd_value}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.206" level="INFO">${hdd_xpath} = //label[contains(normalize-space(),'500 GB')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:12.206" endtime="20260708 12:54:12.206"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${hdd_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:12.207" endtime="20260708 12:54:12.227"/>
+</kw>
+<msg timestamp="20260708 12:54:12.227" level="INFO">${hdd_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:12.207" endtime="20260708 12:54:12.227"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${hdd_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${hdd_value}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.228" endtime="20260708 12:54:12.228"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:12.228" endtime="20260708 12:54:12.228"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:12.227" endtime="20260708 12:54:12.228"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.227" endtime="20260708 12:54:12.228"/>
+</if>
+<kw name="Select HDD Size" library="keywords">
+<arg>${hdd_value}</arg>
+<doc>Clicks the radio button matching the given HDD size label</doc>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//label[contains(normalize-space(),'${size}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.229" level="INFO">${xpath} = //label[contains(normalize-space(),'500 GB')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:12.229" endtime="20260708 12:54:12.229"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:12.230" endtime="20260708 12:54:12.246"/>
+</kw>
+<msg timestamp="20260708 12:54:12.246" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:12.229" endtime="20260708 12:54:12.246"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${size}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.247" endtime="20260708 12:54:12.247"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>HDD option not found on page: ${size}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.247" endtime="20260708 12:54:12.247"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:12.246" endtime="20260708 12:54:12.247"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.246" endtime="20260708 12:54:12.247"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.249" level="INFO">Clicking element 'xpath://label[contains(normalize-space(),'500 GB')]/preceding-sibling::input[1]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.247" endtime="20260708 12:54:12.312"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected HDD Size: ${size}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.313" level="INFO">Selected HDD Size: 500 GB</msg>
+<status status="PASS" starttime="20260708 12:54:12.313" endtime="20260708 12:54:12.313"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:12.228" endtime="20260708 12:54:12.313"/>
+</kw>
+<kw name="Select Applications" library="keywords">
+<arg>${row}[Applications]</arg>
+<doc>Ticks each application checkbox from the provided value</doc>
+<kw name="Log" library="BuiltIn">
+<arg>Applications from Excel: ${apps}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.314" level="INFO">Applications from Excel: 7-Zip,Adobe Reader</msg>
+<status status="PASS" starttime="20260708 12:54:12.314" endtime="20260708 12:54:12.314"/>
+</kw>
+<kw name="Replace String" library="String">
+<var>${apps}</var>
+<arg>${apps}</arg>
+<arg>|</arg>
+<arg>,</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<msg timestamp="20260708 12:54:12.315" level="INFO">${apps} = 7-Zip,Adobe Reader</msg>
+<status status="PASS" starttime="20260708 12:54:12.315" endtime="20260708 12:54:12.315"/>
+</kw>
+<kw name="Split String" library="String">
+<var>@{app_names}</var>
+<arg>${apps}</arg>
+<arg>,</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<msg timestamp="20260708 12:54:12.316" level="INFO">@{app_names} = [ 7-Zip | Adobe Reader ]</msg>
+<status status="PASS" starttime="20260708 12:54:12.315" endtime="20260708 12:54:12.316"/>
+</kw>
+<kw name="Get Length" library="BuiltIn">
+<var>${app_count}</var>
+<arg>${app_names}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<msg timestamp="20260708 12:54:12.316" level="INFO">Length is 2</msg>
+<msg timestamp="20260708 12:54:12.316" level="INFO">${app_count} = 2</msg>
+<status status="PASS" starttime="20260708 12:54:12.316" endtime="20260708 12:54:12.316"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Application count after split: ${app_count}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.317" level="INFO">Application count after split: 2</msg>
+<status status="PASS" starttime="20260708 12:54:12.317" endtime="20260708 12:54:12.317"/>
+</kw>
+<for flavor="IN">
+<var>${app}</var>
+<value>@{app_names}</value>
+<iter>
+<var name="${app}">7-Zip</var>
+<kw name="Set Variable" library="BuiltIn">
+<var>${checkbox_xpath}</var>
+<arg>//label[contains(normalize-space(.),'${app}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.318" level="INFO">${checkbox_xpath} = //label[contains(normalize-space(.),'7-Zip')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:12.318" endtime="20260708 12:54:12.319"/>
+</kw>
+<kw name="Get Element Count" library="Autosphere.Browser">
+<var>${checkbox_count}</var>
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.331" level="INFO">${checkbox_count} = 1</msg>
+<status status="PASS" starttime="20260708 12:54:12.319" endtime="20260708 12:54:12.332"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${checkbox_count}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.333" level="INFO">1</msg>
+<status status="PASS" starttime="20260708 12:54:12.332" endtime="20260708 12:54:12.333"/>
+</kw>
+<if>
+<branch type="IF" condition="${checkbox_count} &gt; 0">
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.334" level="INFO">Clicking element 'xpath://label[contains(normalize-space(.),'7-Zip')]/preceding-sibling::input[1]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.334" endtime="20260708 12:54:12.394"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Checked: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.395" level="INFO">Checked: 7-Zip</msg>
+<status status="PASS" starttime="20260708 12:54:12.394" endtime="20260708 12:54:12.395"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:12.333" endtime="20260708 12:54:12.395"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" library="BuiltIn">
+<arg>App not found: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.395" endtime="20260708 12:54:12.395"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:12.395" endtime="20260708 12:54:12.396"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.333" endtime="20260708 12:54:12.396"/>
+</if>
+<status status="PASS" starttime="20260708 12:54:12.318" endtime="20260708 12:54:12.396"/>
+</iter>
+<iter>
+<var name="${app}">Adobe Reader</var>
+<kw name="Set Variable" library="BuiltIn">
+<var>${checkbox_xpath}</var>
+<arg>//label[contains(normalize-space(.),'${app}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:12.396" level="INFO">${checkbox_xpath} = //label[contains(normalize-space(.),'Adobe Reader')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:12.396" endtime="20260708 12:54:12.397"/>
+</kw>
+<kw name="Get Element Count" library="Autosphere.Browser">
+<var>${checkbox_count}</var>
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.408" level="INFO">${checkbox_count} = 1</msg>
+<status status="PASS" starttime="20260708 12:54:12.397" endtime="20260708 12:54:12.408"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${checkbox_count}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.408" level="INFO">1</msg>
+<status status="PASS" starttime="20260708 12:54:12.408" endtime="20260708 12:54:12.408"/>
+</kw>
+<if>
+<branch type="IF" condition="${checkbox_count} &gt; 0">
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.410" level="INFO">Clicking element 'xpath://label[contains(normalize-space(.),'Adobe Reader')]/preceding-sibling::input[1]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.409" endtime="20260708 12:54:12.459"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Checked: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:12.460" level="INFO">Checked: Adobe Reader</msg>
+<status status="PASS" starttime="20260708 12:54:12.460" endtime="20260708 12:54:12.460"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:12.409" endtime="20260708 12:54:12.461"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" library="BuiltIn">
+<arg>App not found: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:12.461" endtime="20260708 12:54:12.461"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:12.461" endtime="20260708 12:54:12.462"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:12.409" endtime="20260708 12:54:12.462"/>
+</if>
+<status status="PASS" starttime="20260708 12:54:12.396" endtime="20260708 12:54:12.462"/>
+</iter>
+<status status="PASS" starttime="20260708 12:54:12.317" endtime="20260708 12:54:12.462"/>
+</for>
+<status status="PASS" starttime="20260708 12:54:12.314" endtime="20260708 12:54:12.462"/>
+</kw>
+<kw name="Create Server" library="keywords">
+<var>${table_text}</var>
+<doc>Clicks Create Server and logs the details shown on the success page</doc>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>//input[contains(@value, 'Create Server')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:12.464" level="INFO">Clicking element '//input[contains(@value, 'Create Server')]'.</msg>
+<status status="PASS" starttime="20260708 12:54:12.463" endtime="20260708 12:54:12.791"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20260708 12:54:22.791" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20260708 12:54:12.791" endtime="20260708 12:54:22.791"/>
+</kw>
+<kw name="Wait Until Page Contains Element" library="Autosphere.Browser">
+<arg>xpath://table</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20260708 12:54:22.791" endtime="20260708 12:54:22.803"/>
+</kw>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${heading}</var>
+<arg>xpath:(//h1|//h2|//h3)[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:22.825" level="INFO">${heading} = </msg>
+<status status="PASS" starttime="20260708 12:54:22.803" endtime="20260708 12:54:22.826"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Success heading: ${heading}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.826" level="INFO">Success heading: </msg>
+<status status="PASS" starttime="20260708 12:54:22.826" endtime="20260708 12:54:22.827"/>
+</kw>
+<kw name="Get WebElements" library="Autosphere.Browser">
+<var>${rows}</var>
+<arg>xpath://table//tr</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<msg timestamp="20260708 12:54:22.838" level="INFO">${rows} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.472545453C0B8CBA4EB033D9D334B956.e.57")&gt;, &lt;selenium.webdriv...</msg>
+<status status="PASS" starttime="20260708 12:54:22.827" endtime="20260708 12:54:22.838"/>
+</kw>
+<kw name="Create List" library="BuiltIn">
+<var>@{table_rows}</var>
+<doc>Returns a list containing given items.</doc>
+<msg timestamp="20260708 12:54:22.839" level="INFO">@{table_rows} = [ ]</msg>
+<status status="PASS" starttime="20260708 12:54:22.838" endtime="20260708 12:54:22.839"/>
+</kw>
+<for flavor="IN">
+<var>${row}</var>
+<value>@{rows}</value>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.472545453C0B8CBA4EB033D9D334B956.e.57")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:22.849" level="INFO">${row_text} = IP Address 192:392:40:10</msg>
+<status status="PASS" starttime="20260708 12:54:22.840" endtime="20260708 12:54:22.849"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.849" level="INFO">Table row: IP Address 192:392:40:10</msg>
+<status status="PASS" starttime="20260708 12:54:22.849" endtime="20260708 12:54:22.850"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:22.850" endtime="20260708 12:54:22.850"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:22.839" endtime="20260708 12:54:22.851"/>
+</iter>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.472545453C0B8CBA4EB033D9D334B956.e.62")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:22.861" level="INFO">${row_text} = User Name Administrator</msg>
+<status status="PASS" starttime="20260708 12:54:22.851" endtime="20260708 12:54:22.861"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.862" level="INFO">Table row: User Name Administrator</msg>
+<status status="PASS" starttime="20260708 12:54:22.861" endtime="20260708 12:54:22.862"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:22.863" endtime="20260708 12:54:22.863"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:22.851" endtime="20260708 12:54:22.863"/>
+</iter>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.472545453C0B8CBA4EB033D9D334B956.e.67")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:22.876" level="INFO">${row_text} = Password ddsSn9KGPI</msg>
+<status status="PASS" starttime="20260708 12:54:22.864" endtime="20260708 12:54:22.877"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.877" level="INFO">Table row: Password ddsSn9KGPI</msg>
+<status status="PASS" starttime="20260708 12:54:22.877" endtime="20260708 12:54:22.877"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:22.878" endtime="20260708 12:54:22.878"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:22.863" endtime="20260708 12:54:22.878"/>
+</iter>
+<status status="PASS" starttime="20260708 12:54:22.839" endtime="20260708 12:54:22.879"/>
+</for>
+<kw name="Catenate" library="BuiltIn">
+<var>${table_text}</var>
+<arg>SEPARATOR=\n</arg>
+<arg>@{table_rows}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20260708 12:54:22.879" level="INFO">${table_text} = IP Address 192:392:40:10
+User Name Administrator
+Password ddsSn9KGPI</msg>
+<status status="PASS" starttime="20260708 12:54:22.879" endtime="20260708 12:54:22.880"/>
+</kw>
+<kw name="Strip String" library="String">
+<var>${table_text}</var>
+<arg>${table_text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:22.880" level="INFO">${table_text} = IP Address 192:392:40:10
+User Name Administrator
+Password ddsSn9KGPI</msg>
+<status status="PASS" starttime="20260708 12:54:22.880" endtime="20260708 12:54:22.881"/>
+</kw>
+<if>
+<branch type="IF" condition="$table_text == ''">
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${table_text}</var>
+<arg>xpath://body</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:22.887" endtime="20260708 12:54:22.887"/>
+</kw>
+<kw name="Strip String" library="String">
+<var>${table_text}</var>
+<arg>${table_text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:22.887" endtime="20260708 12:54:22.887"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:22.881" endtime="20260708 12:54:22.887"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:22.881" endtime="20260708 12:54:22.889"/>
+</if>
+<kw name="Log" library="BuiltIn">
+<arg>Server details table: ${table_rows}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.889" level="INFO">Server details table: ['IP Address 192:392:40:10', 'User Name Administrator', 'Password ddsSn9KGPI']</msg>
+<status status="PASS" starttime="20260708 12:54:22.889" endtime="20260708 12:54:22.890"/>
+</kw>
+<kw name="Go Back" library="Autosphere.Browser">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" starttime="20260708 12:54:22.890" endtime="20260708 12:54:22.913"/>
+</kw>
+<return>
+<value>${table_rows}</value>
+<status status="PASS" starttime="20260708 12:54:22.913" endtime="20260708 12:54:22.913"/>
+</return>
+<msg timestamp="20260708 12:54:22.914" level="INFO">${table_text} = ['IP Address 192:392:40:10', 'User Name Administrator', 'Password ddsSn9KGPI']</msg>
+<status status="PASS" starttime="20260708 12:54:12.463" endtime="20260708 12:54:22.914"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Saved server details: ${table_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.916" level="INFO">Saved server details: ['IP Address 192:392:40:10', 'User Name Administrator', 'Password ddsSn9KGPI']</msg>
+<status status="PASS" starttime="20260708 12:54:22.914" endtime="20260708 12:54:22.916"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Row complete: HDD=${row}[HDD] | Apps=${row}[Applications]</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.916" level="INFO">Row complete: HDD=500 GB | Apps=7-Zip,Adobe Reader</msg>
+<status status="PASS" starttime="20260708 12:54:22.916" endtime="20260708 12:54:22.917"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:11.941" endtime="20260708 12:54:22.917"/>
+</iter>
+<iter>
+<var name="${row}">{'RequestID': 'REQ0002', 'OS': 'WINDOWS NT', 'RAM': '8 GB', 'HDD': '250 GB', 'Applications': 'Microsoft Office', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}</var>
+<kw name="Log" library="BuiltIn">
+<arg>\n=== Processing Row: ${row} ===</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:22.920" level="INFO">
+=== Processing Row: {'RequestID': 'REQ0002', 'OS': 'WINDOWS NT', 'RAM': '8 GB', 'HDD': '250 GB', 'Applications': 'Microsoft Office', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''} ===</msg>
+<status status="PASS" starttime="20260708 12:54:22.919" endtime="20260708 12:54:22.920"/>
+</kw>
+<kw name="Should Skip Row" library="ExcelReader">
+<var>${skip_row}</var>
+<arg>${row}</arg>
+<msg timestamp="20260708 12:54:22.921" level="INFO">${skip_row} = False</msg>
+<status status="PASS" starttime="20260708 12:54:22.920" endtime="20260708 12:54:22.921"/>
+</kw>
+<if>
+<branch type="IF" condition="${skip_row}">
+<kw name="Log" library="BuiltIn">
+<arg>Skipping row with missing HDD value</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:22.922" endtime="20260708 12:54:22.922"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:22.922" endtime="20260708 12:54:22.922"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:22.921" endtime="20260708 12:54:22.922"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:22.921" endtime="20260708 12:54:22.922"/>
+</if>
+<kw name="Uncheck All Applications" library="keywords">
+<doc>Unchecks all application checkboxes before each run</doc>
+<kw name="Reload Page" library="Autosphere.Browser">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" starttime="20260708 12:54:22.923" endtime="20260708 12:54:23.090"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:22.923" endtime="20260708 12:54:23.090"/>
+</kw>
+<kw name="Select Operating System" library="keywords">
+<arg>${row}[OS]</arg>
+<doc>Selects the operating system based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${OS}</var>
+<arg>${OS}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:23.092" level="INFO">${OS} = WINDOWS NT</msg>
+<status status="PASS" starttime="20260708 12:54:23.091" endtime="20260708 12:54:23.092"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${OS}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.093" level="INFO">${xpath} = //select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('WINDOWS NT', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:23.092" endtime="20260708 12:54:23.093"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:23.094" endtime="20260708 12:54:23.130"/>
+</kw>
+<msg timestamp="20260708 12:54:23.130" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:23.093" endtime="20260708 12:54:23.130"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.131" endtime="20260708 12:54:23.131"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.131" endtime="20260708 12:54:23.131"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:23.130" endtime="20260708 12:54:23.131"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:23.130" endtime="20260708 12:54:23.131"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.132" level="INFO">Clicking element 'xpath://select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('WINDOWS NT', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:23.132" endtime="20260708 12:54:23.176"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Operating System: ${OS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.176" level="INFO">Selected Operating System: WINDOWS NT</msg>
+<status status="PASS" starttime="20260708 12:54:23.176" endtime="20260708 12:54:23.176"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:23.091" endtime="20260708 12:54:23.177"/>
+</kw>
+<kw name="Select Server Type" library="keywords">
+<arg>${row}[RAM]</arg>
+<doc>Selects the server type based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${RAM}</var>
+<arg>${RAM}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:23.178" level="INFO">${RAM} = 8 GB</msg>
+<status status="PASS" starttime="20260708 12:54:23.177" endtime="20260708 12:54:23.178"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${RAM}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.178" level="INFO">${xpath} = //select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('8 GB', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:23.178" endtime="20260708 12:54:23.179"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:23.179" endtime="20260708 12:54:23.214"/>
+</kw>
+<msg timestamp="20260708 12:54:23.215" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:23.179" endtime="20260708 12:54:23.215"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.215" endtime="20260708 12:54:23.215"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.215" endtime="20260708 12:54:23.215"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:23.215" endtime="20260708 12:54:23.216"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:23.215" endtime="20260708 12:54:23.216"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.216" level="INFO">Clicking element 'xpath://select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('8 GB', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:23.216" endtime="20260708 12:54:23.236"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Server Type: ${RAM}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.236" level="INFO">Selected Server Type: 8 GB</msg>
+<status status="PASS" starttime="20260708 12:54:23.236" endtime="20260708 12:54:23.237"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:23.177" endtime="20260708 12:54:23.237"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_value}</var>
+<arg>${row}[HDD]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.237" level="INFO">${hdd_value} = 250 GB</msg>
+<status status="PASS" starttime="20260708 12:54:23.237" endtime="20260708 12:54:23.237"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_xpath}</var>
+<arg>//label[contains(normalize-space(),'${hdd_value}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.238" level="INFO">${hdd_xpath} = //label[contains(normalize-space(),'250 GB')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:23.237" endtime="20260708 12:54:23.238"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${hdd_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:23.239" endtime="20260708 12:54:23.258"/>
+</kw>
+<msg timestamp="20260708 12:54:23.258" level="INFO">${hdd_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:23.238" endtime="20260708 12:54:23.258"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${hdd_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${hdd_value}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.258" endtime="20260708 12:54:23.258"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:23.259" endtime="20260708 12:54:23.259"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:23.258" endtime="20260708 12:54:23.259"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:23.258" endtime="20260708 12:54:23.259"/>
+</if>
+<kw name="Select HDD Size" library="keywords">
+<arg>${hdd_value}</arg>
+<doc>Clicks the radio button matching the given HDD size label</doc>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//label[contains(normalize-space(),'${size}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.260" level="INFO">${xpath} = //label[contains(normalize-space(),'250 GB')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:23.259" endtime="20260708 12:54:23.260"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:23.260" endtime="20260708 12:54:23.276"/>
+</kw>
+<msg timestamp="20260708 12:54:23.276" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:23.260" endtime="20260708 12:54:23.276"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${size}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.276" endtime="20260708 12:54:23.277"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>HDD option not found on page: ${size}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.277" endtime="20260708 12:54:23.277"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:23.276" endtime="20260708 12:54:23.277"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:23.276" endtime="20260708 12:54:23.277"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.278" level="INFO">Clicking element 'xpath://label[contains(normalize-space(),'250 GB')]/preceding-sibling::input[1]'.</msg>
+<status status="PASS" starttime="20260708 12:54:23.277" endtime="20260708 12:54:23.351"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected HDD Size: ${size}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.352" level="INFO">Selected HDD Size: 250 GB</msg>
+<status status="PASS" starttime="20260708 12:54:23.351" endtime="20260708 12:54:23.352"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:23.259" endtime="20260708 12:54:23.352"/>
+</kw>
+<kw name="Select Applications" library="keywords">
+<arg>${row}[Applications]</arg>
+<doc>Ticks each application checkbox from the provided value</doc>
+<kw name="Log" library="BuiltIn">
+<arg>Applications from Excel: ${apps}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.354" level="INFO">Applications from Excel: Microsoft Office</msg>
+<status status="PASS" starttime="20260708 12:54:23.353" endtime="20260708 12:54:23.354"/>
+</kw>
+<kw name="Replace String" library="String">
+<var>${apps}</var>
+<arg>${apps}</arg>
+<arg>|</arg>
+<arg>,</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<msg timestamp="20260708 12:54:23.355" level="INFO">${apps} = Microsoft Office</msg>
+<status status="PASS" starttime="20260708 12:54:23.355" endtime="20260708 12:54:23.355"/>
+</kw>
+<kw name="Split String" library="String">
+<var>@{app_names}</var>
+<arg>${apps}</arg>
+<arg>,</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<msg timestamp="20260708 12:54:23.356" level="INFO">@{app_names} = [ Microsoft Office ]</msg>
+<status status="PASS" starttime="20260708 12:54:23.355" endtime="20260708 12:54:23.356"/>
+</kw>
+<kw name="Get Length" library="BuiltIn">
+<var>${app_count}</var>
+<arg>${app_names}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<msg timestamp="20260708 12:54:23.356" level="INFO">Length is 1</msg>
+<msg timestamp="20260708 12:54:23.356" level="INFO">${app_count} = 1</msg>
+<status status="PASS" starttime="20260708 12:54:23.356" endtime="20260708 12:54:23.356"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Application count after split: ${app_count}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.357" level="INFO">Application count after split: 1</msg>
+<status status="PASS" starttime="20260708 12:54:23.357" endtime="20260708 12:54:23.357"/>
+</kw>
+<for flavor="IN">
+<var>${app}</var>
+<value>@{app_names}</value>
+<iter>
+<var name="${app}">Microsoft Office</var>
+<kw name="Set Variable" library="BuiltIn">
+<var>${checkbox_xpath}</var>
+<arg>//label[contains(normalize-space(.),'${app}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:23.358" level="INFO">${checkbox_xpath} = //label[contains(normalize-space(.),'Microsoft Office')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:23.358" endtime="20260708 12:54:23.359"/>
+</kw>
+<kw name="Get Element Count" library="Autosphere.Browser">
+<var>${checkbox_count}</var>
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.372" level="INFO">${checkbox_count} = 1</msg>
+<status status="PASS" starttime="20260708 12:54:23.359" endtime="20260708 12:54:23.372"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${checkbox_count}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.372" level="INFO">1</msg>
+<status status="PASS" starttime="20260708 12:54:23.372" endtime="20260708 12:54:23.372"/>
+</kw>
+<if>
+<branch type="IF" condition="${checkbox_count} &gt; 0">
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${checkbox_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.373" level="INFO">Clicking element 'xpath://label[contains(normalize-space(.),'Microsoft Office')]/preceding-sibling::input[1]'.</msg>
+<status status="PASS" starttime="20260708 12:54:23.373" endtime="20260708 12:54:23.431"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Checked: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:23.431" level="INFO">Checked: Microsoft Office</msg>
+<status status="PASS" starttime="20260708 12:54:23.431" endtime="20260708 12:54:23.432"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:23.372" endtime="20260708 12:54:23.432"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" library="BuiltIn">
+<arg>App not found: ${app}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:23.432" endtime="20260708 12:54:23.432"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:23.432" endtime="20260708 12:54:23.432"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:23.372" endtime="20260708 12:54:23.433"/>
+</if>
+<status status="PASS" starttime="20260708 12:54:23.358" endtime="20260708 12:54:23.433"/>
+</iter>
+<status status="PASS" starttime="20260708 12:54:23.358" endtime="20260708 12:54:23.433"/>
+</for>
+<status status="PASS" starttime="20260708 12:54:23.352" endtime="20260708 12:54:23.433"/>
+</kw>
+<kw name="Create Server" library="keywords">
+<var>${table_text}</var>
+<doc>Clicks Create Server and logs the details shown on the success page</doc>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>//input[contains(@value, 'Create Server')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:23.436" level="INFO">Clicking element '//input[contains(@value, 'Create Server')]'.</msg>
+<status status="PASS" starttime="20260708 12:54:23.434" endtime="20260708 12:54:23.529"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20260708 12:54:33.530" level="INFO">Slept 10 seconds</msg>
+<status status="PASS" starttime="20260708 12:54:23.530" endtime="20260708 12:54:33.530"/>
+</kw>
+<kw name="Wait Until Page Contains Element" library="Autosphere.Browser">
+<arg>xpath://table</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20260708 12:54:33.530" endtime="20260708 12:54:33.538"/>
+</kw>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${heading}</var>
+<arg>xpath:(//h1|//h2|//h3)[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.551" level="INFO">${heading} = </msg>
+<status status="PASS" starttime="20260708 12:54:33.538" endtime="20260708 12:54:33.551"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Success heading: ${heading}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.552" level="INFO">Success heading: </msg>
+<status status="PASS" starttime="20260708 12:54:33.552" endtime="20260708 12:54:33.552"/>
+</kw>
+<kw name="Get WebElements" library="Autosphere.Browser">
+<var>${rows}</var>
+<arg>xpath://table//tr</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.559" level="INFO">${rows} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.93FD378D69C0E931531592ECA9723B50.e.106")&gt;, &lt;selenium.webdri...</msg>
+<status status="PASS" starttime="20260708 12:54:33.552" endtime="20260708 12:54:33.559"/>
+</kw>
+<kw name="Create List" library="BuiltIn">
+<var>@{table_rows}</var>
+<doc>Returns a list containing given items.</doc>
+<msg timestamp="20260708 12:54:33.560" level="INFO">@{table_rows} = [ ]</msg>
+<status status="PASS" starttime="20260708 12:54:33.559" endtime="20260708 12:54:33.560"/>
+</kw>
+<for flavor="IN">
+<var>${row}</var>
+<value>@{rows}</value>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.93FD378D69C0E931531592ECA9723B50.e.106")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.569" level="INFO">${row_text} = IP Address 192:912:64:7</msg>
+<status status="PASS" starttime="20260708 12:54:33.561" endtime="20260708 12:54:33.569"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.570" level="INFO">Table row: IP Address 192:912:64:7</msg>
+<status status="PASS" starttime="20260708 12:54:33.570" endtime="20260708 12:54:33.570"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:33.571" endtime="20260708 12:54:33.571"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.560" endtime="20260708 12:54:33.571"/>
+</iter>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.93FD378D69C0E931531592ECA9723B50.e.111")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.581" level="INFO">${row_text} = User Name Administrator</msg>
+<status status="PASS" starttime="20260708 12:54:33.572" endtime="20260708 12:54:33.581"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.582" level="INFO">Table row: User Name Administrator</msg>
+<status status="PASS" starttime="20260708 12:54:33.581" endtime="20260708 12:54:33.582"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:33.583" endtime="20260708 12:54:33.583"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.571" endtime="20260708 12:54:33.583"/>
+</iter>
+<iter>
+<var name="${row}">&lt;selenium.webdriver.remote.webelement.WebElement (session="8922dd76df23de96791f954728ed0b6f", element="f.8C69E0053FA051DEACFD2707DA4CAF22.d.93FD378D69C0E931531592ECA9723B50.e.116")&gt;</var>
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${row_text}</var>
+<arg>${row}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.593" level="INFO">${row_text} = Password 9cflVlUqbc</msg>
+<status status="PASS" starttime="20260708 12:54:33.584" endtime="20260708 12:54:33.593"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Table row: ${row_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.595" level="INFO">Table row: Password 9cflVlUqbc</msg>
+<status status="PASS" starttime="20260708 12:54:33.594" endtime="20260708 12:54:33.595"/>
+</kw>
+<kw name="Append To List" library="Collections">
+<arg>${table_rows}</arg>
+<arg>${row_text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" starttime="20260708 12:54:33.596" endtime="20260708 12:54:33.596"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.583" endtime="20260708 12:54:33.596"/>
+</iter>
+<status status="PASS" starttime="20260708 12:54:33.560" endtime="20260708 12:54:33.596"/>
+</for>
+<kw name="Catenate" library="BuiltIn">
+<var>${table_text}</var>
+<arg>SEPARATOR=\n</arg>
+<arg>@{table_rows}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20260708 12:54:33.597" level="INFO">${table_text} = IP Address 192:912:64:7
+User Name Administrator
+Password 9cflVlUqbc</msg>
+<status status="PASS" starttime="20260708 12:54:33.597" endtime="20260708 12:54:33.597"/>
+</kw>
+<kw name="Strip String" library="String">
+<var>${table_text}</var>
+<arg>${table_text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:33.598" level="INFO">${table_text} = IP Address 192:912:64:7
+User Name Administrator
+Password 9cflVlUqbc</msg>
+<status status="PASS" starttime="20260708 12:54:33.598" endtime="20260708 12:54:33.598"/>
+</kw>
+<if>
+<branch type="IF" condition="$table_text == ''">
+<kw name="Get Text" library="Autosphere.Browser">
+<var>${table_text}</var>
+<arg>xpath://body</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:33.599" endtime="20260708 12:54:33.600"/>
+</kw>
+<kw name="Strip String" library="String">
+<var>${table_text}</var>
+<arg>${table_text}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:33.600" endtime="20260708 12:54:33.600"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:33.599" endtime="20260708 12:54:33.600"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:33.599" endtime="20260708 12:54:33.600"/>
+</if>
+<kw name="Log" library="BuiltIn">
+<arg>Server details table: ${table_rows}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.601" level="INFO">Server details table: ['IP Address 192:912:64:7', 'User Name Administrator', 'Password 9cflVlUqbc']</msg>
+<status status="PASS" starttime="20260708 12:54:33.600" endtime="20260708 12:54:33.601"/>
+</kw>
+<kw name="Go Back" library="Autosphere.Browser">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" starttime="20260708 12:54:33.601" endtime="20260708 12:54:33.622"/>
+</kw>
+<return>
+<value>${table_rows}</value>
+<status status="PASS" starttime="20260708 12:54:33.622" endtime="20260708 12:54:33.623"/>
+</return>
+<msg timestamp="20260708 12:54:33.623" level="INFO">${table_text} = ['IP Address 192:912:64:7', 'User Name Administrator', 'Password 9cflVlUqbc']</msg>
+<status status="PASS" starttime="20260708 12:54:23.434" endtime="20260708 12:54:33.623"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Saved server details: ${table_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.624" level="INFO">Saved server details: ['IP Address 192:912:64:7', 'User Name Administrator', 'Password 9cflVlUqbc']</msg>
+<status status="PASS" starttime="20260708 12:54:33.623" endtime="20260708 12:54:33.624"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Row complete: HDD=${row}[HDD] | Apps=${row}[Applications]</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.625" level="INFO">Row complete: HDD=250 GB | Apps=Microsoft Office</msg>
+<status status="PASS" starttime="20260708 12:54:33.625" endtime="20260708 12:54:33.626"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:22.917" endtime="20260708 12:54:33.626"/>
+</iter>
+<iter>
+<var name="${row}">{'RequestID': 'REQ0003', 'OS': 'Windows Server 2008 R2', 'RAM': '8 GB', 'HDD': '1000 TB', 'Applications': 'Microsoft Office,MS Teams', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}</var>
+<kw name="Log" library="BuiltIn">
+<arg>\n=== Processing Row: ${row} ===</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.627" level="INFO">
+=== Processing Row: {'RequestID': 'REQ0003', 'OS': 'Windows Server 2008 R2', 'RAM': '8 GB', 'HDD': '1000 TB', 'Applications': 'Microsoft Office,MS Teams', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''} ===</msg>
+<status status="PASS" starttime="20260708 12:54:33.627" endtime="20260708 12:54:33.628"/>
+</kw>
+<kw name="Should Skip Row" library="ExcelReader">
+<var>${skip_row}</var>
+<arg>${row}</arg>
+<msg timestamp="20260708 12:54:33.629" level="INFO">${skip_row} = False</msg>
+<status status="PASS" starttime="20260708 12:54:33.628" endtime="20260708 12:54:33.630"/>
+</kw>
+<if>
+<branch type="IF" condition="${skip_row}">
+<kw name="Log" library="BuiltIn">
+<arg>Skipping row with missing HDD value</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:33.631" endtime="20260708 12:54:33.631"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:33.632" endtime="20260708 12:54:33.632"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:33.630" endtime="20260708 12:54:33.632"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:33.630" endtime="20260708 12:54:33.632"/>
+</if>
+<kw name="Uncheck All Applications" library="keywords">
+<doc>Unchecks all application checkboxes before each run</doc>
+<kw name="Reload Page" library="Autosphere.Browser">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" starttime="20260708 12:54:33.633" endtime="20260708 12:54:33.944"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.632" endtime="20260708 12:54:33.944"/>
+</kw>
+<kw name="Select Operating System" library="keywords">
+<arg>${row}[OS]</arg>
+<doc>Selects the operating system based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${OS}</var>
+<arg>${OS}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:33.945" level="INFO">${OS} = Windows Server 2008 R2</msg>
+<status status="PASS" starttime="20260708 12:54:33.945" endtime="20260708 12:54:33.945"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${OS}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:33.946" level="INFO">${xpath} = //select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('Windows Server 2008 R2', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:33.946" endtime="20260708 12:54:33.947"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:33.947" endtime="20260708 12:54:33.968"/>
+</kw>
+<msg timestamp="20260708 12:54:33.968" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:33.947" endtime="20260708 12:54:33.968"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:33.969" endtime="20260708 12:54:33.969"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>OS option not found on page: ${OS}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:33.969" endtime="20260708 12:54:33.969"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:33.969" endtime="20260708 12:54:33.969"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:33.969" endtime="20260708 12:54:33.970"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:33.970" level="INFO">Clicking element 'xpath://select[@id="os"]/option[contains(translate(normalize-space(.), ' ', ''), translate('Windows Server 2008 R2', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:33.970" endtime="20260708 12:54:33.991"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Operating System: ${OS}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:33.991" level="INFO">Selected Operating System: Windows Server 2008 R2</msg>
+<status status="PASS" starttime="20260708 12:54:33.991" endtime="20260708 12:54:33.991"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.944" endtime="20260708 12:54:33.991"/>
+</kw>
+<kw name="Select Server Type" library="keywords">
+<arg>${row}[RAM]</arg>
+<doc>Selects the server type based on the provided value</doc>
+<kw name="Strip String" library="String">
+<var>${RAM}</var>
+<arg>${RAM}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<msg timestamp="20260708 12:54:33.992" level="INFO">${RAM} = 8 GB</msg>
+<status status="PASS" starttime="20260708 12:54:33.992" endtime="20260708 12:54:33.992"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${xpath}</var>
+<arg>//select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('${RAM}', ' ', ''))]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:33.993" level="INFO">${xpath} = //select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('8 GB', ' ', ''))]</msg>
+<status status="PASS" starttime="20260708 12:54:33.992" endtime="20260708 12:54:33.993"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${element_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20260708 12:54:33.993" endtime="20260708 12:54:34.009"/>
+</kw>
+<msg timestamp="20260708 12:54:34.009" level="INFO">${element_exists} = True</msg>
+<status status="PASS" starttime="20260708 12:54:33.993" endtime="20260708 12:54:34.010"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${element_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:34.010" endtime="20260708 12:54:34.010"/>
+</kw>
+<kw name="Fail" library="BuiltIn">
+<arg>RAM option not found on page: ${RAM}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:34.010" endtime="20260708 12:54:34.011"/>
+</kw>
+<status status="NOT RUN" starttime="20260708 12:54:34.010" endtime="20260708 12:54:34.011"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:34.010" endtime="20260708 12:54:34.011"/>
+</if>
+<kw name="Click Element" library="Autosphere.Browser">
+<arg>xpath:${xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20260708 12:54:34.012" level="INFO">Clicking element 'xpath://select[@id="Ram"]/option[contains(translate(normalize-space(.), ' ', ''), translate('8 GB', ' ', ''))]'.</msg>
+<status status="PASS" starttime="20260708 12:54:34.011" endtime="20260708 12:54:34.031"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Selected Server Type: ${RAM}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:34.032" level="INFO">Selected Server Type: 8 GB</msg>
+<status status="PASS" starttime="20260708 12:54:34.031" endtime="20260708 12:54:34.032"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.992" endtime="20260708 12:54:34.032"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_value}</var>
+<arg>${row}[HDD]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:34.033" level="INFO">${hdd_value} = 1000 TB</msg>
+<status status="PASS" starttime="20260708 12:54:34.032" endtime="20260708 12:54:34.033"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_xpath}</var>
+<arg>//label[contains(normalize-space(),'${hdd_value}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20260708 12:54:34.034" level="INFO">${hdd_xpath} = //label[contains(normalize-space(),'1000 TB')]/preceding-sibling::input[1]</msg>
+<status status="PASS" starttime="20260708 12:54:34.033" endtime="20260708 12:54:34.034"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${hdd_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<kw name="Wait Until Element Is Visible" library="Autosphere.Browser">
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<msg timestamp="20260708 12:54:37.030" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+<msg timestamp="20260708 12:54:37.031" level="FAIL">InvalidSessionIdException: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=149.0.7827.201)
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d95d]
+	chromedriver!(No symbol) [0x7ff707d08a82]
+	chromedriver!(No symbol) [0x7ff707d2f1b6]
+	chromedriver!(No symbol) [0x7ff707da7a20]
+	chromedriver!(No symbol) [0x7ff707dc49d2]
+	chromedriver!(No symbol) [0x7ff707d6a128]
+	chromedriver!(No symbol) [0x7ff707d6b013]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!GetHandleVerifier [0x7ff707fe8274+1ede4]
+	chromedriver!GetHandleVerifier [0x7ff707fe8404+1ef74]
+	chromedriver!GetHandleVerifier [0x7ff707fcc2d7+2e47]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+<status status="FAIL" starttime="20260708 12:54:34.034" endtime="20260708 12:54:37.034"/>
+</kw>
+<msg timestamp="20260708 12:54:37.034" level="INFO">${hdd_exists} = False</msg>
+<status status="PASS" starttime="20260708 12:54:34.034" endtime="20260708 12:54:37.034"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${hdd_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${hdd_value}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:37.035" level="INFO">HDD option not found on page: 1000 TB</msg>
+<status status="PASS" starttime="20260708 12:54:37.035" endtime="20260708 12:54:37.035"/>
+</kw>
+<continue>
+<status status="PASS" starttime="20260708 12:54:37.035" endtime="20260708 12:54:37.035"/>
+</continue>
+<status status="PASS" starttime="20260708 12:54:37.034" endtime="20260708 12:54:37.036"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:37.034" endtime="20260708 12:54:37.036"/>
+</if>
+<kw name="Select HDD Size" library="keywords">
+<arg>${hdd_value}</arg>
+<doc>Clicks the radio button matching the given HDD size label</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.036" endtime="20260708 12:54:37.036"/>
+</kw>
+<kw name="Select Applications" library="keywords">
+<arg>${row}[Applications]</arg>
+<doc>Ticks each application checkbox from the provided value</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.036" endtime="20260708 12:54:37.036"/>
+</kw>
+<kw name="Create Server" library="keywords">
+<var>${table_text}</var>
+<doc>Clicks Create Server and logs the details shown on the success page</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.036" endtime="20260708 12:54:37.036"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Saved server details: ${table_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.037" endtime="20260708 12:54:37.037"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Row complete: HDD=${row}[HDD] | Apps=${row}[Applications]</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.037" endtime="20260708 12:54:37.037"/>
+</kw>
+<status status="PASS" starttime="20260708 12:54:33.626" endtime="20260708 12:54:37.037"/>
+</iter>
+<iter>
+<var name="${row}">{'RequestID': 'REQ0004', 'OS': 'Windows Server 2012', 'RAM': '16 GB', 'HDD': '500 GB', 'Applications': 'PuTTY,MS Teams', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''}</var>
+<kw name="Log" library="BuiltIn">
+<arg>\n=== Processing Row: ${row} ===</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20260708 12:54:37.038" level="INFO">
+=== Processing Row: {'RequestID': 'REQ0004', 'OS': 'Windows Server 2012', 'RAM': '16 GB', 'HDD': '500 GB', 'Applications': 'PuTTY,MS Teams', 'EmailID': '[EmployeeEmail]@gmail.com', None: ''} ===</msg>
+<status status="PASS" starttime="20260708 12:54:37.038" endtime="20260708 12:54:37.038"/>
+</kw>
+<kw name="Should Skip Row" library="ExcelReader">
+<var>${skip_row}</var>
+<arg>${row}</arg>
+<msg timestamp="20260708 12:54:37.039" level="INFO">${skip_row} = False</msg>
+<status status="PASS" starttime="20260708 12:54:37.038" endtime="20260708 12:54:37.039"/>
+</kw>
+<if>
+<branch type="IF" condition="${skip_row}">
+<kw name="Log" library="BuiltIn">
+<arg>Skipping row with missing HDD value</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.039" endtime="20260708 12:54:37.039"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:37.039" endtime="20260708 12:54:37.039"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:37.039" endtime="20260708 12:54:37.039"/>
+</branch>
+<status status="PASS" starttime="20260708 12:54:37.039" endtime="20260708 12:54:37.040"/>
+</if>
+<kw name="Uncheck All Applications" library="keywords">
+<doc>Unchecks all application checkboxes before each run</doc>
+<kw name="Reload Page" library="Autosphere.Browser">
+<doc>Simulates user reloading page.</doc>
+<msg timestamp="20260708 12:54:37.043" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+<msg timestamp="20260708 12:54:37.044" level="FAIL">InvalidSessionIdException: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+<status status="FAIL" starttime="20260708 12:54:37.040" endtime="20260708 12:54:37.048"/>
+</kw>
+<status status="FAIL" starttime="20260708 12:54:37.040" endtime="20260708 12:54:37.049"/>
+</kw>
+<kw name="Select Operating System" library="keywords">
+<arg>${row}[OS]</arg>
+<doc>Selects the operating system based on the provided value</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.049" endtime="20260708 12:54:37.049"/>
+</kw>
+<kw name="Select Server Type" library="keywords">
+<arg>${row}[RAM]</arg>
+<doc>Selects the server type based on the provided value</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.050" endtime="20260708 12:54:37.050"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_value}</var>
+<arg>${row}[HDD]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.050" endtime="20260708 12:54:37.051"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${hdd_xpath}</var>
+<arg>//label[contains(normalize-space(),'${hdd_value}')]/preceding-sibling::input[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.051" endtime="20260708 12:54:37.051"/>
+</kw>
+<kw name="Run Keyword And Return Status" library="BuiltIn">
+<var>${hdd_exists}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>xpath:${hdd_xpath}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.051" endtime="20260708 12:54:37.051"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${hdd_exists}">
+<kw name="Log" library="BuiltIn">
+<arg>HDD option not found on page: ${hdd_value}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.051" endtime="20260708 12:54:37.052"/>
+</kw>
+<continue>
+<status status="NOT RUN" starttime="20260708 12:54:37.052" endtime="20260708 12:54:37.052"/>
+</continue>
+<status status="NOT RUN" starttime="20260708 12:54:37.051" endtime="20260708 12:54:37.052"/>
+</branch>
+<status status="NOT RUN" starttime="20260708 12:54:37.051" endtime="20260708 12:54:37.052"/>
+</if>
+<kw name="Select HDD Size" library="keywords">
+<arg>${hdd_value}</arg>
+<doc>Clicks the radio button matching the given HDD size label</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.052" endtime="20260708 12:54:37.052"/>
+</kw>
+<kw name="Select Applications" library="keywords">
+<arg>${row}[Applications]</arg>
+<doc>Ticks each application checkbox from the provided value</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.052" endtime="20260708 12:54:37.052"/>
+</kw>
+<kw name="Create Server" library="keywords">
+<var>${table_text}</var>
+<doc>Clicks Create Server and logs the details shown on the success page</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.053" endtime="20260708 12:54:37.053"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Saved server details: ${table_text}</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.053" endtime="20260708 12:54:37.053"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>Row complete: HDD=${row}[HDD] | Apps=${row}[Applications]</arg>
+<arg>console=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.053" endtime="20260708 12:54:37.053"/>
+</kw>
+<status status="FAIL" starttime="20260708 12:54:37.037" endtime="20260708 12:54:37.054"/>
+</iter>
+<status status="FAIL" starttime="20260708 12:54:11.940" endtime="20260708 12:54:37.054"/>
+</for>
+<kw name="Close Server Setup Page" library="keywords">
+<doc>Closes the browser</doc>
+<status status="NOT RUN" starttime="20260708 12:54:37.054" endtime="20260708 12:54:37.054"/>
+</kw>
+<doc>Reads all rows from Excel and configures the page for each</doc>
+<status status="FAIL" starttime="20260708 12:54:08.434" endtime="20260708 12:54:37.055">InvalidSessionIdException: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</status>
+</test>
+<status status="FAIL" starttime="20260708 12:54:05.703" endtime="20260708 12:54:37.056"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tasks</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Server Setup">Server Setup</stat>
+</suite>
+</statistics>
+<errors>
+<msg timestamp="20260708 12:54:08.329" level="WARN">This is a deprecated import that will be removed in favor of Autosphere.Browser.Selenium</msg>
+<msg timestamp="20260708 12:54:09.516" level="WARN">The chromedriver version (148.0.7778.56) detected in PATH at C:\Program Files\Autosphere\Browser\chromedriver-win64\chromedriver.exe might not be compatible with the detected chrome version (149.0.7827.201); currently, chromedriver 149.0.7827.155 is recommended for chrome 149.*, so it is advised to delete the driver in PATH and retry</msg>
+<msg timestamp="20260708 12:54:37.030" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+<msg timestamp="20260708 12:54:37.043" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: Message: invalid session id
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff707fdeba5+15715]
+	chromedriver!GetHandleVerifier [0x7ff707fdec10+15780]
+	chromedriver!(No symbol) [0x7ff707d1d746]
+	chromedriver!(No symbol) [0x7ff707d691a6]
+	chromedriver!(No symbol) [0x7ff707da0222]
+	chromedriver!(No symbol) [0x7ff707d99f5f]
+	chromedriver!(No symbol) [0x7ff707d99723]
+	chromedriver!(No symbol) [0x7ff707ce6325]
+	chromedriver!GetHandleVerifier [0x7ff7082d47a9+30b319]
+	chromedriver!GetHandleVerifier [0x7ff7082ceedf+305a4f]
+	chromedriver!GetHandleVerifier [0x7ff7082f0f82+327af2]
+	chromedriver!GetHandleVerifier [0x7ff707ffdda5+34915]
+	chromedriver!GetHandleVerifier [0x7ff70800729c+3de0c]
+	chromedriver!(No symbol) [0x7ff707ce50bc]
+	chromedriver!GetHandleVerifier [0x7ff70841bcb8+452828]
+	KERNEL32!BaseThreadInitThunk [0x7ff92cd7e957+17]
+	ntdll!RtlUserThreadStart [0x7ff92db4ad6c+2c]
+</msg>
+</errors>
+</robot>
