@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Robot Framework outputs
+log.html
+report.html
+output.xml
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
