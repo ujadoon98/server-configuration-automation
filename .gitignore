@@ -23,3 +23,11 @@ env/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Robot Framework outputs
+log.html
+report.html
+output.xml
+
+# AI agent configs
+.agents/
