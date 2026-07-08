@@ -4,11 +4,12 @@ Robot Framework automation for configuring servers from an Excel spreadsheet on 
 
 ## What This Project Does
 
-This project reads server configuration rows from `input.xlsx`, opens the server setup page, fills the form, selects applications, creates the server, and logs the generated server details.
+This project checks for `input.xlsx`, downloads it if it is missing, reads server configuration rows from the spreadsheet, opens the server setup page, fills the form, selects applications, creates the server, and logs the generated server details.
 
 The automation handles:
 
 - Reading Excel data with a custom Python library
+- Downloading the Excel input file when it is not already present
 - Selecting operating system, RAM/server type, HDD size, and applications
 - Skipping rows with missing HDD values
 - Capturing and logging the server details after creation
@@ -73,11 +74,13 @@ robot server_setup.robot
 
 The automation will:
 
-1. Read rows from `input.xlsx`
-2. Open `https://botsdna.com/server/`
-3. Process each server configuration row
-4. Create the server
-5. Log the resulting server details
+1. Check whether `input.xlsx` exists
+2. Download `input.xlsx` from `https://botsdna.com/server/input.xlsx` if missing
+3. Read rows from `input.xlsx`
+4. Open `https://botsdna.com/server/`
+5. Process each server configuration row
+6. Create the server
+7. Log the resulting server details
 
 ## Output Files
 
@@ -108,7 +111,7 @@ Contains browser automation keywords such as:
 
 ### `ExcelReader.py`
 
-Custom Robot Framework library that reads `input.xlsx` using `openpyxl` and returns each row as a dictionary.
+Custom Robot Framework library that downloads `input.xlsx` when missing, reads it using `openpyxl`, and returns each row as a dictionary.
 
 ## Notes
 

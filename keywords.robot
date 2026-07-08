@@ -6,6 +6,12 @@ Library    ExcelReader.py
 
 
 *** Keywords ***
+Ensure Excel File Exists
+    [Documentation]    Downloads the Excel input file only when it is missing locally
+    [Arguments]    ${file_path}    ${download_url}
+    ${download_status}=    Download Excel If Missing    ${file_path}    ${download_url}
+    Log    ${download_status}    console=True
+
 Open Server Setup Page
     [Documentation]    Opens browser and navigates to the server setup page
     Open Browser    https://botsdna.com/server/    chrome
@@ -92,6 +98,7 @@ Uncheck All Applications
 
 Create Server
     [Documentation]    Clicks Create Server and logs the details shown on the success page
+    sleep   2s
     Click Element    //input[contains(@value, 'Create Server')]
     sleep    10s
     Wait Until Page Contains Element    xpath://table    timeout=10s

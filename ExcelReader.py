@@ -1,6 +1,20 @@
+import os
+import urllib.request
+
 import openpyxl
 
 class ExcelReader:
+    def download_excel_if_missing(self, file_path, download_url):
+        if os.path.exists(file_path):
+            return f"Excel file already exists: {file_path}"
+
+        folder = os.path.dirname(os.path.abspath(file_path))
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+
+        urllib.request.urlretrieve(download_url, file_path)
+        return f"Downloaded Excel file to: {file_path}"
+
     def should_skip_row(self, row_data):
         hdd_value = str(row_data.get("HDD", "")).strip()
         if not hdd_value:

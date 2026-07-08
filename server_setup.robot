@@ -4,11 +4,13 @@ Resource         keywords.robot
 
 *** Variables ***
 ${EXCEL_FILE}    ${CURDIR}/input.xlsx
+${EXCEL_URL}     https://botsdna.com/server/input.xlsx
 
 
 *** Tasks ***
 Configure Servers From Excel
     [Documentation]    Reads all rows from Excel and configures the page for each
+    Ensure Excel File Exists    ${EXCEL_FILE}    ${EXCEL_URL}
     ${configs}=    Read Config From Excel    ${EXCEL_FILE}
     log to console    ${configs}
     Open Server Setup Page
@@ -44,4 +46,3 @@ Configure Servers From Excel
         Log    Row complete: HDD=${row}[HDD] | Apps=${row}[Applications]    console=True
     END
     close Server Setup Page
-
